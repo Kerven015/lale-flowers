@@ -92,7 +92,7 @@ async function moveStock(db, orderId, discountCode, sign, adminId) {
   const { rows: items } = await db.query(
     `SELECT oi.product_id, sum(oi.qty)::int AS qty, p.stock FROM order_items oi
      JOIN products p ON p.id = oi.product_id
-     WHERE oi.order_id = $1 AND p.stock IS NOT NULL GROUP BY oi.product_id, p.stock ORDER BY oi.product_id`,
+     WHERE oi.order_id = $1 AND p.stock IS NOT NULL GROUP BY oi.product_id, p.stock ORDER BY oi.product_id FOR UPDATE OF p`,
     [orderId],
   )
   if (sign < 0) {

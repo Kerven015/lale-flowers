@@ -6,7 +6,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-const url = process.env.TEST_DATABASE_URL || 'postgres://lale_test:lale_test@127.0.0.1:5432/lale_test'
+const url = process.env.TEST_DATABASE_URL || 'postgres://127.0.0.1:5432/lale_test'
 const dbName = new URL(url).pathname.slice(1)
 if (!dbName.endsWith('_test')) {
   console.error(`Refusing to run tests on "${dbName}": the test database name must end in _test.`)
